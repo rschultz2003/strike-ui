@@ -1,0 +1,118 @@
+<!-- StrikeUI: Side panel. MIT licence, free for any use. You can change any of the text below. Colours are based on --b-accent, --b-bg and --b-fg. For a dark page set data-scheme to dark, or auto to match the visitor. -->
+<style>
+.tlb-side-sheet { position: relative; -webkit-tap-highlight-color: transparent; --b-bg: #f3f5f9; --b-fg: #0c1530; --b-card: #ffffff; --b-firm: var(--b-card); --b-solid: var(--b-card); --b-accent: #1c3fe0; --b-on: #ffffff; --b-round: 26px; --b-pill: 999px; --b-ok: #0f8a45; --b-warn: #b45b00; --b-bad: #cf2f3f; --_press: var(--b-press, 1.04); --_small: calc(1 + (var(--b-press, 1.04) - 1) * 2.4); --_wide: calc(1 + (var(--b-press, 1.04) - 1) * 0.3); --_reach: inset 0 0 0 999px color-mix(in srgb, currentColor var(--b-focus, 22%), transparent); --_typing: inset 0 0 0 999px color-mix(in srgb, var(--b-accent) 15%, transparent); --_fade: opacity, color, background-color, border-color, box-shadow, fill, stroke, clip-path, height, grid-template-rows, grid-template-columns; --_leave: opacity, visibility, height, clip-path, grid-template-rows; --b-soft: cubic-bezier(0.23, 1, 0.32, 1); --b-move: cubic-bezier(0.77, 0, 0.175, 1); --b-sheet: cubic-bezier(0.32, 0.72, 0, 1); --b-open: calc(300ms * var(--b-pace, 1) * var(--b-span, 1)); --b-shut: calc(200ms * var(--b-pace, 1) * var(--b-span, 1)); --b-tone: calc(160ms * var(--b-pace, 1) * var(--b-span, 1)); --b-in: calc(460ms * var(--b-pace, 1) * var(--b-span, 1)); --b-out: calc(260ms * var(--b-pace, 1) * var(--b-span, 1)); --_lift: 0 0 0 1px color-mix(in srgb, var(--b-fg) 10%, var(--b-bg)), 0 3px 8px -3px rgba(12, 12, 14, 0.14), 0 32px 60px -30px rgba(12, 12, 14, 0.42); --_raised: var(--b-card); --_quiet: color-mix(in srgb, var(--b-accent) 11%, var(--b-card)); --_soft: color-mix(in srgb, var(--b-fg) 70%, var(--b-bg)); --_line: color-mix(in srgb, var(--b-fg) 11%, transparent); --_wash: color-mix(in srgb, var(--b-accent) 2.5%, color-mix(in srgb, var(--b-fg) 4%, var(--b-bg))); --_tint: color-mix(in srgb, var(--b-accent) 11%, var(--b-bg)); --_ink: color-mix(in srgb, var(--b-accent) 78%, var(--b-fg)); --_ok: color-mix(in srgb, var(--b-ok) 76%, var(--b-fg)); --_deep: #17171c; --_faint: #b9bac4; --_shadow: 0 0 0 1px color-mix(in srgb, var(--b-fg) 10%, var(--b-bg)); padding-block: var(--b-top, 64px) var(--b-bottom, 64px); background: var(--b-back, var(--b-bg)); color: var(--b-fg); font-size: 16px; line-height: 1.5; letter-spacing: normal; text-align: start; -webkit-font-smoothing: antialiased; container-type: inline-size; width: 100%; min-width: 0; }
+.tlb-side-sheet[data-scheme="dark"] { --_ink: color-mix(in srgb, var(--b-accent) 56%, var(--b-fg)); --b-bg: #0b1120; --b-fg: #eef2fd; --b-card: #161f36; --b-accent: #9db4ff; --b-ok: #3ccf7f; --b-warn: #f2a93b; --b-bad: #ff7a86; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { .tlb-side-sheet[data-scheme="auto"] { --_ink: color-mix(in srgb, var(--b-accent) 56%, var(--b-fg)); --b-bg: #0b1120; --b-fg: #eef2fd; --b-card: #161f36; --b-accent: #9db4ff; --b-ok: #3ccf7f; --b-warn: #f2a93b; --b-bad: #ff7a86; color-scheme: dark; } }
+/* Black or white on the accent, whichever is easier to read. */
+@supports (color: oklch(from red l c h)) { .tlb-side-sheet { --b-on: oklch(from var(--b-accent) clamp(0, (0.66 - l) * 1000, 1) 0 0); } }
+/* A panel darker than the page. It is the ink of the page in light, and the page itself, deeper, in dark. So it is never a black that belongs to nobody. */
+@supports (color: oklch(from red l c h)) { .tlb-side-sheet { --_deep: oklab(from var(--b-fg) min(l, 0.3) a b); --_faint: color-mix(in srgb, #ffffff 72%, var(--_deep)); } }
+/* On a dark page, softer surfaces are the page made lighter in its own colour. Mixing the accent in turns to mud as soon as the two are far apart, like orange on navy. */
+@supports (color: oklch(from red l c h)) { .tlb-side-sheet[data-scheme="dark"] { --_raised: color-mix(in srgb, var(--b-fg) 9%, var(--b-card)); --_quiet: color-mix(in srgb, var(--b-fg) 12%, var(--b-card)); --_deep: oklab(from var(--b-bg) calc(l * 0.8) a b); --_wash: oklab(from var(--b-bg) calc(l + 0.1) calc(a * 1.2) calc(b * 1.2)); --_tint: color-mix(in srgb, var(--b-accent) 4%, oklab(from var(--b-bg) calc(l + 0.15) calc(a * 1.7) calc(b * 1.7))); } @media (prefers-color-scheme: dark) { .tlb-side-sheet[data-scheme="auto"] { --_raised: color-mix(in srgb, var(--b-fg) 9%, var(--b-card)); --_quiet: color-mix(in srgb, var(--b-fg) 12%, var(--b-card)); --_deep: oklab(from var(--b-bg) calc(l * 0.8) a b); --_wash: oklab(from var(--b-bg) calc(l + 0.1) calc(a * 1.2) calc(b * 1.2)); --_tint: color-mix(in srgb, var(--b-accent) 4%, oklab(from var(--b-bg) calc(l + 0.15) calc(a * 1.7) calc(b * 1.7))); } } }
+/* Words in the accent colour stay readable when the accent itself is as light as yellow, or as dark as navy on a dark page. */
+@supports (color: oklch(from red l c h)) { .tlb-side-sheet { --_ink: oklab(from color-mix(in srgb, var(--b-accent) 78%, var(--b-fg)) min(l, 0.5) a b); } .tlb-side-sheet[data-scheme="dark"] { --_ink: oklab(from color-mix(in srgb, var(--b-accent) 56%, var(--b-fg)) max(l, 0.74) a b); } @media (prefers-color-scheme: dark) { .tlb-side-sheet[data-scheme="auto"] { --_ink: oklab(from color-mix(in srgb, var(--b-accent) 56%, var(--b-fg)) max(l, 0.74) a b); } } }
+/* The look's colour as a painted wall. Most are made deep enough for white words. One as bright as yellow stays as it is and gets dark words, and ink stays ink. */
+.tlb-side-sheet { --_wall: color-mix(in srgb, var(--b-accent) 62%, #101014); --_onwall: #ffffff; --_sun: #ffe3a8; --_glad: #ffe3a8;}
+@supports (color: oklch(from red l c h)) { .tlb-side-sheet { --_wall: oklab(from var(--b-accent) calc(clamp(0, (l - 0.7) * 1000, 1) * l + (1 - clamp(0, (l - 0.7) * 1000, 1)) * (clamp(0, (0.3 - l) * 1000, 1) * max(l, 0.235) + (1 - clamp(0, (0.3 - l) * 1000, 1)) * clamp(0.34, l * 0.8, 0.42))) calc(a * (0.8 + 0.2 * clamp(0, (l - 0.7) * 1000, 1))) calc(b * (0.8 + 0.2 * clamp(0, (l - 0.7) * 1000, 1)))); --_onwall: oklab(from var(--b-accent) calc(1 - 0.79 * clamp(0, (l - 0.7) * 1000, 1)) 0 0); --_sun: oklab(from var(--b-accent) calc(0.925 + 0.05 * clamp(0, (l - 0.7) * 1000, 1)) calc(0.01 - 0.01 * clamp(0, (l - 0.7) * 1000, 1)) calc(0.082 - 0.026 * clamp(0, (l - 0.7) * 1000, 1))); --_glad: oklab(from var(--b-accent) calc(0.925 - 0.6 * clamp(0, (l - 0.7) * 1000, 1)) calc(0.01 - 0.05 * clamp(0, (l - 0.7) * 1000, 1)) calc(0.082 - 0.03 * clamp(0, (l - 0.7) * 1000, 1))); } .tlb-side-sheet[data-scheme="dark"] { --_wall: oklab(from var(--b-bg) calc(l + 0.05) calc(a * 1.3) calc(b * 1.3)); --_onwall: #ffffff; --_sun: oklab(from var(--b-accent) max(l, 0.8) a b); --_glad: var(--_sun); } @media (prefers-color-scheme: dark) { .tlb-side-sheet[data-scheme="auto"] { --_wall: oklab(from var(--b-bg) calc(l + 0.05) calc(a * 1.3) calc(b * 1.3)); --_onwall: #ffffff; --_sun: oklab(from var(--b-accent) max(l, 0.8) a b); --_glad: var(--_sun); } } }
+.tlb-side-sheet, .tlb-side-sheet *, .tlb-side-sheet *::before, .tlb-side-sheet *::after { box-sizing: border-box; }
+.tlb-side-sheet :where(h1, h2, h3, h4, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote, fieldset, legend, label, table, th, td, output) { margin: 0; padding: 0; border: 0; min-width: 0; font-size: inherit; line-height: inherit; letter-spacing: inherit; text-transform: none; }
+.tlb-side-sheet :where(p, li, dt, dd, label, legend, small, output, td) { font-weight: inherit; } .tlb-side-sheet :where(label) { display: inline; } .tlb-side-sheet :where(table) { box-shadow: none; }
+.tlb-side-sheet :where(ul, ol) { list-style: none; }
+.tlb-side-sheet :where(button, input, select, textarea) { font: inherit; letter-spacing: inherit; color: inherit; }
+.tlb-side-sheet :where(input, select, textarea) { width: auto; min-height: 0; margin: 0; text-transform: none; }
+.tlb-side-sheet :where(button) { appearance: none; margin: 0; padding: 0; border: 0; background: none; line-height: inherit; text-transform: none; cursor: pointer; touch-action: manipulation; transition: opacity var(--b-tone) ease, background-color var(--b-tone) ease, color var(--b-tone) ease, box-shadow var(--b-tone) ease; }
+.tlb-side-sheet :where(img, svg, video) { display: block; max-width: 100%; } .tlb-side-sheet :where(img, video) { height: auto; }
+.tlb-side-sheet [hidden] { display: none !important; }
+:where(.tlb-side-sheet) .tlb__in { max-width: var(--b-max, 1120px); margin-inline: auto; --_side: 20px; padding-inline: var(--_side); }
+:where(.tlb-side-sheet) .tlb__head { max-width: 860px; margin: 0 0 clamp(28px, 4.4cqi, 52px); }
+:where(.tlb-side-sheet) .tlb__head:not(:has(> *)) { display: none; }
+:where(.tlb-side-sheet) .tlb__title { font-family: var(--b-heading, inherit); font-size: calc(max(min(38px, 11.4cqi), min(80px, 6.6cqi)) * var(--b-scale, 1)); font-weight: 580; line-height: 1; letter-spacing: -0.04em; color: inherit; text-wrap: balance; }
+.tlb-side-sheet ::selection { background: color-mix(in srgb, var(--b-accent) 26%, var(--b-under, var(--b-bg))); color: var(--b-fg); }
+.tlb-side-sheet .tlb__text { max-width: 34em; margin-top: 16px; color: var(--_soft); font-size: clamp(17px, 1.7cqi, 20px); line-height: 1.5; text-wrap: pretty; }
+.tlb-side-sheet .tlb__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: var(--b-pill); background: var(--b-accent); color: var(--b-on); font-size: 16px; font-weight: 550; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 140ms var(--b-soft), background-color var(--b-tone) ease, color var(--b-tone) ease, opacity var(--b-shut) ease; box-shadow: var(--b-gleam, none); }
+/* The second button is the first one with the colour turned down. No outline, no underline. */
+.tlb-side-sheet .tlb__btn[data-quiet] { background: color-mix(in srgb, currentColor 9%, transparent); color: inherit; }
+.tlb-side-sheet .tlb__btn:active { transform: scale(var(--_press)); } .tlb-side-sheet .tlb__btn:disabled { cursor: default; background: color-mix(in srgb, currentColor 8%, transparent); color: var(--_soft); transform: none; }
+@media (hover: hover) and (pointer: fine) { .tlb-side-sheet .tlb__btn:not(:disabled, [data-quiet]):hover { background: color-mix(in srgb, var(--b-accent) 86%, var(--b-on)); } .tlb-side-sheet .tlb__btn[data-quiet]:hover { background: color-mix(in srgb, currentColor 15%, transparent); } }
+.tlb-side-sheet :is(a, button, summary, select, input, textarea, [tabindex]):focus-visible { outline: none; } .tlb-side-sheet :is(a, button, summary, select, [tabindex], input:is([type=checkbox], [type=radio], [type=range])):focus-visible { box-shadow: var(--_reach) !important; } .tlb-side-sheet :is(input, textarea):not(:where([type=checkbox], [type=radio], [type=range])):focus-visible { box-shadow: var(--_typing); } :where(.tlb-side-sheet :is(a, button, summary, select, input, textarea, [tabindex])):where(:focus-visible) { border-radius: 8px; }
+/* Forced colours take every fill away, and somebody who asks for more contrast needs more than a tint. For them, and only them, it is a line round it. */ @media (prefers-contrast: more) { .tlb-side-sheet :is(a, button, summary, input, select, textarea, label, [tabindex]):is(:focus-visible, :has(> :focus-visible)) { outline: 3px solid currentColor; outline-offset: 2px; } } @media (forced-colors: active) { .tlb-side-sheet :is(a, button, summary, input, select, textarea, label, [tabindex]):is(:focus-visible, :has(> :focus-visible)) { outline: 2px solid Highlight; outline-offset: 2px; } }
+:where(.tlb-side-sheet) .tlb__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 750px) { :where(.tlb-side-sheet) .tlb__in { --_side: 32px; } }
+@container (max-width: 310px) { :where(.tlb-side-sheet) .tlb__in { --_side: 14px; } .tlb-side-sheet .tlb__btn { padding-inline: 16px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .tlb-side-sheet, .tlb-side-sheet *, .tlb-side-sheet *::before, .tlb-side-sheet *::after, .tlb-side-sheet *::backdrop { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-property: var(--_fade) !important; transition-duration: 240ms !important; transition-delay: 0ms !important; } .tlb-side-sheet.tlb-side-sheet { --b-span: 0.9; --b-far: 0; --_press: 1; --_small: 1; --_wide: 1; } .tlb-side-sheet :is(a, button, summary, label):active { opacity: 0.76; } }
+@media (forced-colors: active) { .tlb-side-sheet .tlb__btn { border: 1px solid ButtonText; } }
+.tlb.tlb-side-sheet { container-type: normal; display: grid; justify-items: center; padding: 0; background: none; } .tlb-side-sheet dialog { position: fixed; inset: 0 0 0 auto; display: none; width: min(440px, calc(100vw - 16px)); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: min(var(--b-round), 32px) 0 0 min(var(--b-round), 32px); background: var(--b-pane, var(--b-card)); color: var(--b-fg); overflow: clip; opacity: 0; transform: translateX(calc(64px * var(--b-far, 1))); transition: opacity 200ms ease, transform var(--b-out) var(--b-soft); -webkit-backdrop-filter: var(--b-lens, none); backdrop-filter: var(--b-lens, none); box-shadow: var(--b-rim, none); } .tlb-side-sheet dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; } .tlb-side-sheet dialog[data-on] { opacity: 1; transform: none; transition: opacity 160ms ease, transform var(--b-in) var(--b-sheet); }
+.tlb-side-sheet dialog::backdrop { background: rgba(8, 16, 24, 0.46); opacity: 0; transition: opacity var(--b-out, 260ms) ease; } .tlb-side-sheet dialog[data-on]::backdrop { opacity: 1; transition-duration: var(--b-open, 300ms); }
+.tlb-side-sheet__top { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 0 16px; padding: 24px 12px 20px 28px; } .tlb-side-sheet__top h2 { align-self: center; font-family: var(--b-heading, inherit); font-size: calc(30px * var(--b-scale, 1)); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; overflow-wrap: anywhere; } .tlb .tlb-side-sheet__top h2:focus { outline: none; } .tlb-side-sheet__top p { grid-column: 1 / -1; margin-top: 4px; color: var(--_soft); font-size: 17px; } .tlb .tlb-side-sheet__top button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 99px; } @media (hover: hover) and (pointer: fine) { .tlb .tlb-side-sheet__top button:hover { background: color-mix(in srgb, var(--b-fg) 7%, transparent); } }
+.tlb-side-sheet__rows { padding: 0 28px 28px; overflow: hidden auto; overscroll-behavior: contain; } .tlb-side-sheet__rows > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 16px; padding-block: 16px; } .tlb-side-sheet__rows > div + div { border-top: 1px solid color-mix(in srgb, var(--b-fg) 11%, transparent); } .tlb-side-sheet__rows dt { color: var(--_soft); font-size: 17px; } .tlb-side-sheet__rows dd { font-size: 17px; font-weight: 550; text-align: end; text-wrap: balance; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; } .tlb-side-sheet__rows > div:last-child:not(:first-child) dd { font-size: 24px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; } .tlb-side-sheet__rows > div:last-child:not(:first-child) dt { align-self: center; }
+.tlb-side-sheet__foot { padding: 16px 28px calc(24px + env(safe-area-inset-bottom)); } .tlb .tlb-side-sheet__foot .tlb__btn { width: 100%; min-height: 56px; font-size: 17px; } @media (max-width: 339.98px) { .tlb-side-sheet__top { padding-inline-start: 20px; } .tlb-side-sheet__rows, .tlb-side-sheet__foot { padding-inline: 20px; } }
+/* How much moves: data-motion="minimal" or "advanced", here or on anything round it. */
+.tlb-side-sheet:is([data-motion="minimal"], [data-motion="minimal"] :not([data-motion])) { --b-span: 0.9; --b-far: 0; } .tlb-side-sheet:is([data-motion="advanced"], [data-motion="advanced"] :not([data-motion])) { --b-span: 1.25; --b-far: 1.6; }
+.tlb-side-sheet:is([data-motion="minimal"], [data-motion="minimal"] :not([data-motion])) { &, & *, & *::before, & *::after, & *::backdrop { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-property: var(--_fade) !important; transition-duration: 240ms !important; transition-delay: 0ms !important; } }
+</style>
+<div data-scheme="light" class="tlb tlb-side-sheet"><button type="button" class="tlb__btn" data-quiet="" data-open="" aria-haspopup="dialog">See the order</button>
+<dialog aria-labelledby="b-side-sheet-t"><div class="tlb-side-sheet__top"><h2 id="b-side-sheet-t" tabindex="-1">Order 1048</h2><button type="button" aria-label="Close" data-close=""><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p>Paid on 14 May by Priya Shah</p></div><dl class="tlb-side-sheet__rows" data-list="" data-rows="Items | 3
+Shipping | Express, arrives Friday
+Address | 12 Olive Street, Norwood
+Paid with | Visa ending 4417
+Total | $184.00"></dl><div class="tlb-side-sheet__foot"><a class="tlb__btn" href="#">Send a receipt</a></div></dialog></div>
+<script>
+(() => {
+  const start = (root, signal) => {
+    const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const level = () => still() ? "minimal" : root.closest("[data-motion]")?.dataset.motion;
+    const slow = (ms) => ms * (parseFloat(getComputedStyle(root).getPropertyValue("--b-pace")) || 1) * (level() === "minimal" ? 0.7 : level() === "advanced" ? 1.25 : 1);
+    const SOFT = "cubic-bezier(0.23, 1, 0.32, 1)";
+    const arrive=()=>{if(level()!=="advanced"||!("IntersectionObserver"in window))return;const c=new IntersectionObserver(t=>t.forEach(n=>{!n.isIntersecting&&n.boundingClientRect.bottom>0||(c.unobserve(n.target),n.target.coming?.forEach(r=>r.play()),n.target.coming=null)}),{rootMargin:"0px 0px 30px"});signal.addEventListener("abort",()=>c.disconnect());const l=(t,n,r,s=0,i=SOFT)=>{const o=t.getBoundingClientRect();for(let a=t.parentElement;a&&root.contains(a);a=a.parentElement){const g=getComputedStyle(a).overflowX!=="visible"&&a.getBoundingClientRect();if(g&&(o.right<=g.left||o.left>=g.right))return}const e=t.animate(n,{duration:slow(r),delay:slow(s),easing:i,fill:"both"});e.pause(),e.onfinish=()=>e.cancel(),(t.coming??=[]).push(e),c.observe(t)};let f=0;const p=t=>{const n=getComputedStyle(t),{width:r,height:s}=t.getBoundingClientRect(),i=[...t.children].filter(e=>!e.matches("script, style, dialog, [hidden], [inert], input[type=radio], input[type=checkbox]")&&e.getClientRects().length);if(!r||!s||n.position==="fixed"||n.opacity==="0")return;const o=Math.min(f,5)*80;if(t!==root&&n.position==="absolute"){r>90&&s>90&&l(t,[{opacity:0,offset:0}],900,o);return}if(f++,/^H[1-3]$/.test(t.tagName))return l(t,[{clipPath:"inset(0 -6% 106% -6%)",translate:"0 0.5em"},{clipPath:"inset(-16% -6% -26% -6%)",translate:"0 0"}],780,o);if(/^(IMG|svg|VIDEO|CANVAS|PICTURE)$/.test(t.tagName)&&r>150&&s>100)return l(t,[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)"}],900,o,"cubic-bezier(0.32, 0.72, 0, 1)");if(i.length>2&&s>90&&i.every(e=>e.tagName===i[0].tagName&&getComputedStyle(e).position!=="absolute"))return i.forEach((e,a)=>l(e,[{opacity:0,translate:"0 28px",offset:0}],640,o+Math.min(a,7)*60));if(i.length===1||i.length>1&&s>170&&!t.matches("form, fieldset, table, button, a"))return i.forEach(p);l(t,[{opacity:0,translate:"0 20px",offset:0}],640,o)};p(root)};Promise.resolve().then(arrive);
+    root.addEventListener("touchstart", () => {
+    }, { passive: true, signal });
+    const lift = (d) => {
+      if (!d.open) d.showModal();
+      void d.offsetHeight;
+      d.setAttribute("data-on", "");
+    };
+    const lower = (d) => {
+      if (!d.open || !d.hasAttribute("data-on")) return;
+      d.removeAttribute("data-on");
+      setTimeout(() => {
+        if (!d.hasAttribute("data-on")) d.close();
+      }, slow(270));
+    };
+    const softly = (d) => d.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      lower(d);
+    }, { signal });
+    const dialog = root.querySelector("dialog"), go = root.querySelector("[data-open]"), list = root.querySelector("[data-list]"), tag = (n, t) => Object.assign(document.createElement(n), { textContent: t });
+    list.replaceChildren(...list.dataset.rows.split("\n").map((l) => l.split("|").map((t) => t.trim())).filter((r) => r[0]).slice(0, 12).map(([a = "", b = ""]) => {
+      const row = document.createElement("div");
+      row.append(tag("dt", a), tag("dd", b));
+      return row;
+    }));
+    softly(dialog);
+    const open = () => {
+      if (dialog.open) return;
+      lift(dialog);
+      root.querySelector("h2").focus({ preventScroll: true });
+    };
+    go.addEventListener("click", open, { signal });
+    root.querySelector("[data-close]").addEventListener("click", () => lower(dialog), { signal });
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) lower(dialog);
+    }, { signal });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.('a[href="#details"]');
+      if (a) {
+        e.preventDefault();
+        open();
+      }
+    }, { signal });
+    if (window.tlbDemo === "open") {
+      const t = setTimeout(open, 160);
+      signal.addEventListener("abort", () => clearTimeout(t));
+    }
+  };
+  const run = () => document.querySelectorAll(".tlb-side-sheet:not([data-on])").forEach((root) => { root.dataset.on = ""; start(root, new AbortController().signal); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(run)); else run();
+  document.addEventListener("shopify:section:load", run);
+})();
+</script>
